@@ -24,7 +24,7 @@ export default function App() {
       />
       <NavigationContainer>
         <Tab.Navigator
-          initialRouteName="Dashboard"
+          initialRouteName="MenuStack"
           screenOptions={{ headerShown: false }}
         >
           <Tab.Screen name="Dashboard" component={Dashboard} />

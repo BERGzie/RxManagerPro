@@ -20,11 +20,15 @@ const WNCard = ({ title, date, version, body, expanded, onToggle }) => {
     }).start();
   }, [expanded]);
 
-  const displayBody = expanded
-    ? body
-    : body.length > 155
-      ? body.substring(0, 155).trim() + '...'
-      : body;
+  // Handle body as array or string for backward compatibility
+  const bodyArray = Array.isArray(body) ? body : [body];
+  
+  // For collapsed state, show only first 2 items or truncate if it's a string
+  const displayBodyArray = expanded 
+    ? bodyArray 
+    : Array.isArray(body) 
+      ? bodyArray.slice(0, 2)
+      : [bodyArray[0].substring(0, 155).trim() + '...'];
 
   return (
     <TouchableOpacity onPress={onToggle} activeOpacity={0.9}>
@@ -35,9 +39,20 @@ const WNCard = ({ title, date, version, body, expanded, onToggle }) => {
           </View>
           <Text style={[styles.content, { fontSize: 17 }]}>{version}</Text>
           <Text style={[styles.content, { fontSize: 17 }]}>{date}</Text>
- <Text style={[styles.content, { marginTop: 10 }]}>{displayBody}</Text>
-
-
+          
+          <View style={styles.bodyContainer}>
+            {displayBodyArray.map((item, index) => (
+              <View key={index} style={styles.bulletPoint}>
+                <Text style={styles.bullet}>•</Text>
+                <Text style={[styles.content, { marginTop: 0, flex: 1 }]}>{item}</Text>
+              </View>
+            ))}
+            {!expanded && Array.isArray(body) && body.length > 2 && (
+              <Text style={[styles.content, { fontStyle: 'italic', marginTop: 5 }]}>
+                Tap to see more...
+              </Text>
+            )}
+          </View>
         </View>
       </Animated.View>
     </TouchableOpacity>
@@ -73,6 +88,20 @@ const styles = StyleSheet.create({
   scrollBody: {
     maxHeight: 370, 
     marginTop: 10,
+  },
+
+  bodyContainer: {
+    marginTop: 10,
+  },
+  bulletPoint: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 8,
+  },
+  bullet: {
+    fontSize: 18,
+    marginRight: 8,
+    color: '#697989',
   },
 
 });

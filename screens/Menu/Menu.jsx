@@ -10,7 +10,7 @@ export default function Menu({ navigation }) {
       <Text style={styles.title}>Menu</Text>
 
       <Button title="What's New" onPress={() => navigation.navigate('WhatsNew')} />
-   
+      <Button title="Stock Adjustments" onPress={() => navigation.navigate('Adjustment')} />
 
     </View>
   );

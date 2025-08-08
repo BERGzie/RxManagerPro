@@ -11,7 +11,13 @@ const WhatsNew = () => {
       title: 'Initial Launch of RxManager Pro!',
       date: 'Released on July 30, 2024',
       version: 'Version 1.0.0 (Beta)',
-      body: 'Introducing Smart Inventory Monitoring! Get Real-time Visibility into Fast and slow-moving stock With our new AI analysis tool on the dashboard. And a new WhatsApp integration for instant alerts.Introducing Smart Inventory Monitoring! Get Real-time Visibility into Fast and slow-moving stock With our new AI analysis tool on the dashboard. And a new WhatsApp integration for instant alerts. Get Real-time Visibility into Fast and slow-moving stock With our new AI analysis tool on the dashboard. And a new WhatsApp integration for instant alerts.',
+      body: [
+        'Introducing Smart Inventory Monitoring!',
+        'Get Real-time Visibility into Fast and slow-moving stock',
+        'New AI analysis tool on the dashboard',
+        'WhatsApp integration for instant alerts',
+        'Enhanced user interface and experience'
+      ],
       videoId: 'iUtnZpzkbG8',
     },
     {
@@ -19,7 +25,11 @@ const WhatsNew = () => {
       title: 'AI Powered Inventory Insights',
       date: 'Released on July 15, 2024',
       version: 'Version 0.9.5 (Beta)',
-      body: 'Introducing Smart Inventory Monitoring! Get Real-time Visibility into Fast and slow-moving stock With our new AI analysis tool on the dashboard.',
+      body: [
+        'Introducing Smart Inventory Monitoring!',
+        'Get Real-time Visibility into Fast and slow-moving stock',
+        'New AI analysis tool on the dashboard'
+      ],
       videoId: 'cEHP_LeBeyQ',
     },
     {
@@ -27,7 +37,11 @@ const WhatsNew = () => {
       title: 'Initial Launch of RxManager Pro!',
       date: 'Released on July 1, 2024',
       version: 'Version 0.9.0 (Beta)',
-      body: 'Added granular roles (Admin, Editor, Viewer) for staff members and improved the staff management interface.',
+      body: [
+        'Added granular roles (Admin, Editor, Viewer) for staff members',
+        'Improved the staff management interface',
+        'Enhanced security and access control'
+      ],
       videoId: 'KaHypeOcui0',
     },
   ];
