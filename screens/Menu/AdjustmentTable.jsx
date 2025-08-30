@@ -39,7 +39,7 @@ const adjustments = [
 
 const AdjustmentTable = () => {
   const [selectedItems, setSelectedItems] = useState([]);
-  
+
   const handleCheckboxPress = (itemId) => {
     setSelectedItems(prev => {
       if (prev.includes(itemId)) {
@@ -63,20 +63,42 @@ const AdjustmentTable = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
 
+
+
+      <View style={{ flexDirection: 'row', marginHorizontal: 16, marginTop: 15, alignItems: 'center', justifyContent: 'space-between',
+      }}>
+
+        <Text style={styles.statusText}>{selectedItems.length} of {adjustments.length} row(s) selected</Text>
+
+        <View style={{   flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',}}>
+
+          <TouchableOpacity style={styles.paginationButton}>
+            <Text style={styles.paginationButtonText}>Previous</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.paginationButton, { marginLeft: 8 }]}>
+            <Text style={styles.paginationButtonText}>Next</Text>
+          </TouchableOpacity>
+
+        </View>
+      </View>
+
+
+
       <ScrollView horizontal showsHorizontalScrollIndicator={true}>
         <View style={styles.container}>
-          {/* Header */}
-          <AdjustmentTableRow 
-            isHeader={true} 
+    
+          <AdjustmentTableRow
+            isHeader={true}
             allSelected={allSelected}
             onSelectAll={handleSelectAll}
           />
 
-          {/* Rows */}
           {adjustments.map((item, index) => (
-            <AdjustmentTableRow 
-              key={item.id} 
-              item={item} 
+            <AdjustmentTableRow
+              key={item.id}
+              item={item}
               index={index}
               isSelected={selectedItems.includes(item.id)}
               onCheckboxPress={handleCheckboxPress}
@@ -89,9 +111,7 @@ const AdjustmentTable = () => {
 };
 
 const styles = StyleSheet.create({
-  safeArea: {
 
-  },
   header: {
     height: 63,
     justifyContent: 'center',
@@ -113,6 +133,33 @@ const styles = StyleSheet.create({
     borderColor: '#CBCBCB',
 
   },
+
+
+  statusText: {
+    color: '#6b7280',
+    fontSize: 13,
+    fontFamily: 'Inter_18pt-Medium',
+ 
+  },
+  paginationButton: {
+  
+    borderColor: '#d1d5db',
+    borderWidth: 1,
+    borderRadius: 8,
+    height: 26,
+    width: 69,
+   
+
+  },
+
+    paginationButtonText: {
+    color: '#000000',
+    fontFamily: 'Inter_18pt-SemiBold',
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 26,
+
+  }
 });
 
 export default AdjustmentTable;

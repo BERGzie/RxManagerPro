@@ -1,9 +1,13 @@
-import { View, Text, SafeAreaView, ScrollView, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native'
+import { View, Text, ScrollView, StyleSheet, TextInput, TouchableOpacity, Platform } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context';
 import React from 'react'
 import { useState } from 'react'
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
 import DateTimePicker from '@react-native-community/datetimepicker';
 import AdjustmentTable from './AdjustmentTable'
+import BulkActionsPage from './StockAdjustmentButton';
+
+import Feather from 'react-native-vector-icons/Feather';
 
 const StockAdjustments = () => {
   const [fromDate, setFromDate] = useState(new Date());
@@ -33,10 +37,30 @@ const StockAdjustments = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Stock Adjustments</Text>
+
+      <View style={styles.brand}>
+        <Text style={{ fontSize: 15, fontFamily: 'Inter_18pt-SemiBold', color: '#3899FA' }}>RxManager Pro</Text>
       </View>
+
       <ScrollView >
+
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Stock Adjustments</Text>
+          <Text style={styles.headerSubTitle}>View and manage all stock adjustment records.</Text>
+          <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', width: 156, height: 43, backgroundColor: '#369AFC', borderRadius: 8 , justifyContent: 'center', marginVertical: 14,
+              shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 16.2,
+    elevation: 6,}}>
+          
+            <Feather name="plus-circle" size={16} color="#ffffffff" />
+            <Text style={{ marginLeft: 8, fontSize: 14, color: '#ffffffff', fontFamily: 'Inter_18pt-SemiBold' }}>New Adjustment</Text>
+          </TouchableOpacity>
+
+        </View>
+
+
         <View style={styles.filterContainer}>
           <View style={{ flexDirection: 'row', marginVertical: 10 }}>
             <Icon name="filter-variant" size={24} color="#000000" style={{ marginRight: 8 }} />
@@ -50,7 +74,7 @@ const StockAdjustments = () => {
             />
 
             <View style={styles.dateRangeContainer}>
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => setShowFromPicker(true)}
                 style={styles.dateRangeButton}
               >
@@ -58,7 +82,7 @@ const StockAdjustments = () => {
                 <Icon name="calendar" size={16} color="#3899FA" />
               </TouchableOpacity>
 
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => setShowToPicker(true)}
                 style={styles.dateRangeButton}
               >
@@ -86,18 +110,18 @@ const StockAdjustments = () => {
             )}
 
             <View style={styles.dropdownContainer}>
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => setShowActionDropdown(!showActionDropdown)}
                 style={styles.dropdownButton}
               >
                 <Text style={styles.dropdownButtonText}>{selectedAction}</Text>
-                <Icon 
-                  name={showActionDropdown ? "chevron-up" : "chevron-down"} 
-                  size={20} 
-                  color="#747F8A" 
+                <Icon
+                  name={showActionDropdown ? "chevron-up" : "chevron-down"}
+                  size={20}
+                  color="#747F8A"
                 />
               </TouchableOpacity>
-              
+
               {showActionDropdown && (
                 <View style={styles.dropdownList}>
                   {actionOptions.map((option, index) => (
@@ -117,18 +141,18 @@ const StockAdjustments = () => {
             </View>
 
             <View style={styles.dropdownContainer2}>
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => setShowStatusDropdown(!showStatusDropdown)}
                 style={styles.dropdownButton}
               >
                 <Text style={styles.dropdownButtonText}>{selectedStatus}</Text>
-                <Icon 
-                  name={showStatusDropdown ? "chevron-up" : "chevron-down"} 
-                  size={20} 
-                  color="#747F8A" 
+                <Icon
+                  name={showStatusDropdown ? "chevron-up" : "chevron-down"}
+                  size={20}
+                  color="#747F8A"
                 />
               </TouchableOpacity>
-              
+
               {showStatusDropdown && (
                 <View style={styles.dropdownList}>
                   {statusOptions.map((option, index) => (
@@ -148,7 +172,9 @@ const StockAdjustments = () => {
             </View>
           </View>
         </View>
-          <AdjustmentTable />
+        <BulkActionsPage />
+        <AdjustmentTable />
+
       </ScrollView>
     </SafeAreaView>
   )
@@ -162,16 +188,41 @@ const styles = StyleSheet.create({
   },
   header: {
     height: 63,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    marginBottom: 20,
+
+
+    marginTop: 15,
+    marginBottom: 18,
+    marginLeft: 20,
     width: '100%',
   },
+
   headerTitle: {
-    fontSize: 18,
-    color: '#3899FA',
+    fontSize: 24,
+    color: '#000000',
+    fontFamily: 'Inter_18pt-SemiBold',
+    lineHeight: 28,
+    letterSpacing: -0.5,
+    paddingBottom: 4,
   },
+
+  headerSubTitle: {
+    fontSize: 15,
+    fontFamily: 'Inter_18pt-Regular',
+    lineHeight: 20,
+    letterSpacing: -0.5,
+
+    color: '#747F8A',
+  },
+
+
+  brand: {
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
+    width: '100%'
+  },
+
   filterContainer: {
     alignSelf: 'center',
     backgroundColor: '#fff',
@@ -182,7 +233,9 @@ const styles = StyleSheet.create({
     width: 380,
     minHeight: 340,
     flexDirection: 'column',
-    marginVertical: 16,
+   
+    marginTop: 50,
+    marginBottom: 20,
   },
   placeholderText: {
     fontSize: 20,

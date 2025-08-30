@@ -6,7 +6,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import Dashboard from './screens/Dashboard/Dashboard';
-import Sales from './screens/Sales/Sales';
+import SalesNavigator from './navigation/SalesNavigator';
 import Inventory from './screens/Inventory/Inventory';
 import MenuNavigator from './navigation/MenuNavigator';
 
@@ -24,11 +24,11 @@ export default function App() {
       />
       <NavigationContainer>
         <Tab.Navigator
-          initialRouteName="MenuStack"
+          initialRouteName="Sales"
           screenOptions={{ headerShown: false }}
         >
           <Tab.Screen name="Dashboard" component={Dashboard} />
-          <Tab.Screen name="Sales" component={Sales} />
+          <Tab.Screen name="Sales" component={SalesNavigator} />
           <Tab.Screen name="Inventory" component={Inventory} />
           <Tab.Screen
             name="MenuStack"
